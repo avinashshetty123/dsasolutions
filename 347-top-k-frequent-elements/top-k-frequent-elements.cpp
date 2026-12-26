@@ -1,27 +1,20 @@
 class Solution {
 public:
     vector<int> topKFrequent(vector<int>& nums, int k) {
-        map<int,int>mp;
-        for(int i:nums){
+        priority_queue<pair<int, int>> pq;
+        unordered_map<int, int> mp;
+        for (int i : nums) {
             mp[i]++;
         }
-        std::vector<std::pair<int, int>> items(mp.begin(), mp.end());
-
-  sort(items.begin(), items.end(), [](const auto& a, const auto& b) {
-        if (a.second != b.second) {
-            return a.second > b.second; 
+        for(auto i:mp){
+            pq.push({i.second,i.first});
         }
-        return a.first > b.first; 
-    });
-  vector<int>ans;
-  int i=0;
-  while(k>0){
-    ans.push_back(items[i].first);
-    i++;
-    k--;
-  }
-  return ans;
-        
-        
+        vector<int>ans;
+        while(!pq.empty()&&k>0){
+            ans.push_back(pq.top().second);
+            pq.pop();
+            k--;
+        }
+        return ans;
     }
 };
